@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouStartX — Start Your Path</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#070b14;color:#f5f7ff;min-height:100vh}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #ffffff14;background:#070b14ee}
+.logo{font-size:24px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#7c5cff}
+nav a{color:#aeb7cc;text-decoration:none;margin-left:28px;font-size:14px}
+.hero{max-width:1180px;margin:auto;padding:100px 24px 70px;text-align:center}
+.badge{display:inline-block;padding:8px 14px;border:1px solid #7c5cff66;border-radius:999px;color:#b9aaff;background:#7c5cff17;font-size:13px;margin-bottom:24px}
+h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-4px;max-width:900px;margin:auto}
+h1 span{background:linear-gradient(90deg,#8d72ff,#48d6ff);-webkit-background-clip:text;color:transparent}
+.hero p{max-width:650px;margin:28px auto 34px;color:#9da8bf;font-size:18px;line-height:1.7}
+.buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:15px 24px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:#7c5cff;color:white}
+.secondary{background:#121827;color:#dbe2f2;border:1px solid #273047}
+.features{max-width:1050px;margin:20px auto 80px;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#0d1321;border:1px solid #1b2438;border-radius:18px;padding:28px}
+.icon{font-size:28px;margin-bottom:18px}
+.card h3{margin-bottom:10px}
+.card p{color:#8995ad;line-height:1.6;font-size:14px}
+.demo{max-width:850px;margin:0 auto 80px;padding:32px;border:1px solid #202a40;border-radius:22px;background:#0b111e}
+.demo h2{margin-bottom:12px;font-size:30px}
+.question{color:#9da8bf;margin-bottom:20px}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice{background:#151d2e;color:#dce3f2;border:1px solid #29344c;padding:14px 18px;border-radius:10px}
+.choice:hover{transform:translateY(-2px);border-color:#7c5cff}
+#message{margin-top:22px;color:#c8d1e6;line-height:1.7}
+.progress{height:7px;background:#141d30;border-radius:999px;overflow:hidden;margin:0 0 22px}
+.progress span{display:block;height:100%;width:25%;background:linear-gradient(90deg,#7c5cff,#48d6ff);transition:.3s}
+.step{display:none}
+.step.active{display:block}
+.small{color:#8190ab;font-size:13px;margin-top:14px}
+.restart{margin-top:18px;background:#121827;color:#dbe2f2;border:1px solid #273047}
+footer{text-align:center;padding:30px;border-top:1px solid #ffffff12;color:#68748b;font-size:13px}
+@media(max-width:750px){
+nav{padding:0 20px}
+nav .links{display:none}
+.hero{padding-top:70px}
+h1{letter-spacing:-2px}
+.features{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">YouStart<span>X</span></div>
+  <div class="links">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#start">Start</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="how">
+  <div class="badge">AI-powered learning guide</div>
+  <h1>Don't know where to start? <span>We'll guide you.</span></h1>
+  <p>YouStartX helps you choose a goal, understand your level, and build a personalized path to get there.</p>
+  <div class="buttons">
+    <button class="primary" onclick="scrollToStart()">Start Learning →</button>
+    <button class="secondary" onclick="showDemo()">See How It Works</button>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="card"><div class="icon">🎯</div><h3>Choose your goal</h3><p>Tell YouStartX what you want to learn or achieve.</p></div>
+  <div class="card"><div class="icon">🧠</div><h3>AI Mentor</h3><p>Get guidance based on your goal, level and progress.</p></div>
+  <div class="card"><div class="icon">🗺️</div><h3>Personal roadmap</h3><p>Follow a clear step-by-step learning path instead of guessing.</p></div>
+</section>
+
+<section class="demo" id="start">
+  <div class="progress"><span id="bar"></span></div>
+
+  <div class="step active" id="step1">
+    <h2>What do you want to learn?</h2>
+    <p class="question">Choose your direction.</p>
+    <div class="choices">
+      <button class="choice" onclick="pickTopic('AI & Technology')">🤖 AI & Technology</button>
+      <button class="choice" onclick="pickTopic('Programming')">💻 Programming</button>
+      <button class="choice" onclick="pickTopic('English')">🌎 English</button>
+      <button class="choice" onclick="pickTopic('Something else')">✨ Something else</button>
+    </div>
+  </div>
+
+  <div class="step" id="step2">
+    <h2>What is your current level?</h2>
+    <p class="question" id="topicText"></p>
+    <div class="choices">
+      <button class="choice" onclick="pickLevel('Beginner')">🌱 Beginner</button>
+      <button class="choice" onclick="pickLevel('Intermediate')">📈 Intermediate</button>
+      <button class="choice" onclick="pickLevel('Advanced')">🚀 Advanced</button>
+    </div>
+  </div>
+
+  <div class="step" id="step3">
+    <h2>What is your goal?</h2>
+    <p class="question">Pick the result you want.</p>
+    <div class="choices">
+      <button class="choice" onclick="pickGoal('Build skills')">🛠️ Build skills</button>
+      <button class="choice" onclick="pickGoal('Get a job')">💼 Get a job</button>
+      <button class="choice" onclick="pickGoal('Build a project')">🚀 Build a project</button>
+      <button class="choice" onclick="pickGoal('Study for school')">📚 Study for school</button>
+    </div>
+  </div>
+
+  <div class="step" id="step4">
+    <h2>Your personal roadmap 🎯</h2>
+    <p class="question" id="resultText"></p>
+    <div id="message"></div>
+    <button class="restart" onclick="restart()">↻ Start again</button>
+  </div>
+
+  <p class="small">This is the first YouStartX prototype flow.</p>
+</section>
+</main>
+
+<footer>© 2026 YouStartX — Start your path. Build your future.</footer>
+
+<script>
+let topic="", level="", goal="";
+
+function scrollToStart(){
+  document.getElementById("start").scrollIntoView({behavior:"smooth"});
+}
+
+function showDemo(){
+  alert("YouStartX asks about your topic, level and goal, then creates a personal roadmap.");
+}
+
+function go(step){
+  document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));
+  document.getElementById("step"+step).classList.add("active");
+  document.getElementById("bar").style.width=(step*25)+"%";
+}
+
+function pickTopic(value){
+  topic=value;
+  document.getElementById("topicText").textContent="You chose "+topic+". Now tell us your level.";
+  go(2);
+}
+
+function pickLevel(value){
+  level=value;
+  go(3);
+}
+
+function pickGoal(value){
+  goal=value;
+  document.getElementById("resultText").textContent =
+    `Great! You want to learn ${topic}, your level is ${level}, and your goal is to ${goal.toLowerCase()}.`;
+  document.getElementById("message").innerHTML =
+    "<strong>Your next steps:</strong><br>1. Learn the fundamentals<br>2. Practice with small tasks<br>3. Build a real project<br>4. Review your progress";
+  go(4);
+}
+
+function restart(){
+  topic=""; level=""; goal="";
+  go(1);
+}
+</script>
+</body>
+</html>
